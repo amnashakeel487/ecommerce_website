@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product — Verve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="logo-mark"><span></span><span></span><span></span><span></span></span>Verve</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="shop.html?category=Headphones">Headphones</a></li>
+      <li><a href="shop.html?category=Speakers">Speakers</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="icon-btn" aria-label="Account">◎</a>
+      <a href="#" class="icon-btn" data-open-cart aria-label="Cart">⛃<span class="cart-count">0</span></a>
+      <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero" style="padding-bottom:0;">
+  <div class="container">
+    <div class="breadcrumb"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <span id="crumb-name">Product</span></div>
+  </div>
+</div>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="pd-layout" id="pd-root"></div>
+
+    <div class="pd-tabs">
+      <div class="pd-tab active" data-tab="desc">Description</div>
+      <div class="pd-tab" data-tab="specs">Specifications</div>
+      <div class="pd-tab" data-tab="reviews">Reviews</div>
+    </div>
+    <div id="tab-desc" class="tab-panel"><p style="color:var(--text-muted); max-width:640px; line-height:1.8;" id="tab-desc-text"></p></div>
+    <div id="tab-specs" class="tab-panel" style="display:none;">
+      <div class="pd-meta-list" style="max-width:420px;">
+        <div><span>Driver Size</span><span>40mm Dynamic</span></div>
+        <div><span>Battery Life</span><span>Up to 40 hours</span></div>
+        <div><span>Connectivity</span><span>Bluetooth 5.3, USB-C</span></div>
+        <div><span>Weight</span><span>238g</span></div>
+        <div><span>Warranty</span><span>2 Years</span></div>
+      </div>
+    </div>
+    <div id="tab-reviews" class="tab-panel" style="display:none;">
+      <div class="testimonial-row" style="grid-template-columns:1fr 1fr;">
+        <div class="testi"><div class="stars">★★★★★</div><p>"Exactly as described — the mids are so much clearer than my old pair."</p><div class="testi-who"><img src="https://i.pravatar.cc/80?img=21"><div><b>Hassan A.</b><span>Verified Buyer</span></div></div></div>
+        <div class="testi"><div class="stars">★★★★☆</div><p>"Comfortable for long sessions. Wish the case was a bit smaller."</p><div class="testi-who"><img src="https://i.pravatar.cc/80?img=5"><div><b>Zainab F.</b><span>Verified Buyer</span></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-head reveal"><div><span class="eyebrow">You Might Also Like</span><h2 class="section-title">Related Products</h2></div></div>
+    <div class="product-grid reveal" id="related-grid"></div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-bottom">
+      <span>© 2026 Verve Audio Co. All rights reserved.</span>
+      <div class="socials"><a href="#">IG</a><a href="#">X</a><a href="#">YT</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+<script>
+  const id = new URLSearchParams(location.search).get('id') || 'p1';
+  const p = getProductById(id) || PRODUCTS[0];
+  document.title = `${p.name} — Verve`;
+  document.getElementById('crumb-name').textContent = p.name;
+  document.getElementById('tab-desc-text').textContent = p.desc;
+
+  let qty = 1, activeColor = p.colors[0], activeImg = p.gallery[0];
+
+  function renderPD(){
+    document.getElementById('pd-root').innerHTML = `
+      <div class="pd-gallery">
+        <div class="pd-gallery-main"><img src="${activeImg}" alt="${p.name}"></div>
+        <div class="pd-thumbs">
+          ${p.gallery.map(g => `<button class="${g===activeImg?'active':''}" data-thumb="${g}"><img src="${g}"></button>`).join('')}
+        </div>
+      </div>
+      <div class="pd-info">
+        <span class="eyebrow">${p.category}</span>
+        <h1>${p.name}</h1>
+        <div class="card-rating"><span class="stars">${stars(p.rating)}</span> ${p.rating} (${p.reviews} reviews)</div>
+        <div class="pd-price-row">
+          ${p.oldPrice ? `<span class="price-old" style="font-size:16px;">Rs. ${p.oldPrice.toLocaleString()}</span>`:''}
+          <span class="pd-price">Rs. ${p.price.toLocaleString()}</span>
+          ${p.stock < 15 ? `<span class="card-tag">Only ${p.stock} left</span>` : ''}
+        </div>
+        <p class="pd-desc">${p.desc}</p>
+        <div class="pd-options">
+          <h4 style="font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--text-faint); margin-bottom:4px;">Color</h4>
+          <div class="swatches">
+            ${p.colors.map(c => `<button class="swatch ${c===activeColor?'active':''}" style="background:${c}" data-color="${c}" title="${c}"></button>`).join('')}
+          </div>
+        </div>
+        <div class="pd-qty-row">
+          <div class="qty-box">
+            <button id="qty-down">−</button><span id="qty-val">${qty}</span><button id="qty-up">+</button>
+          </div>
+          <span style="font-size:12.5px; color:var(--text-faint);">${p.stock} in stock</span>
+        </div>
+        <div class="pd-actions">
+          <button class="btn btn-primary" id="pd-add">Add to Cart — Rs. ${(p.price*qty).toLocaleString()}</button>
+          <a href="checkout.html" class="btn btn-ghost" id="pd-buy">Buy Now</a>
+        </div>
+        <div class="pd-meta-list">
+          <div><span>SKU</span><span>VRV-${p.id.toUpperCase()}</span></div>
+          <div><span>Ships in</span><span>1–2 business days</span></div>
+          <div><span>Returns</span><span>60-day free returns</span></div>
+        </div>
+      </div>`;
+
+    document.querySelectorAll('[data-thumb]').forEach(b => b.addEventListener('click', () => { activeImg = b.dataset.thumb; renderPD(); }));
+    document.querySelectorAll('[data-color]').forEach(b => b.addEventListener('click', () => { activeColor = b.dataset.color; renderPD(); }));
+    document.getElementById('qty-up').addEventListener('click', () => { qty++; renderPD(); });
+    document.getElementById('qty-down').addEventListener('click', () => { qty = Math.max(1, qty-1); renderPD(); });
+    document.getElementById('pd-add').addEventListener('click', () => Cart.add(p.id, qty, { color: activeColor }));
+    document.getElementById('pd-buy').addEventListener('click', (e) => { e.preventDefault(); Cart.add(p.id, qty, { color: activeColor }); location.href = 'checkout.html'; });
+  }
+  renderPD();
+  document.addEventListener('products:loaded', () => {
+    const updatedP = getProductById(id);
+    if (updatedP) { Object.assign(p, updatedP); activeImg = p.gallery[0]; renderPD(); }
+  });
+
+  document.querySelectorAll('.pd-tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.pd-tab').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    ['desc','specs','reviews'].forEach(k => document.getElementById('tab-'+k).style.display = (k===t.dataset.tab ? 'block':'none'));
+  }));
+
+  function renderRelated(){
+    document.getElementById('related-grid').innerHTML = getRelated(p).map(rp => `
+      <div class="card">
+        <div class="card-media">
+          <a href="product.html?id=${rp.id}"><img src="${rp.image}" alt="${rp.name}"></a>
+          <div class="card-quick"><button data-add-cart data-id="${rp.id}">+</button></div>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">${rp.category}</span>
+          <a href="product.html?id=${rp.id}"><h3 class="card-title">${rp.name}</h3></a>
+          <div class="card-foot"><span class="price">Rs. ${rp.price.toLocaleString()}</span><button class="add-btn" data-add-cart data-id="${rp.id}">+</button></div>
+        </div>
+      </div>`).join('') || '<p style="color:var(--text-faint);">No related items yet.</p>';
+    document.querySelectorAll('[data-add-cart]').forEach(btn => btn.addEventListener('click', () => Cart.add(btn.dataset.id, 1)));
+  }
+  renderRelated();
+  document.addEventListener('products:loaded', renderRelated);
+</script>
+</body>
+</html>

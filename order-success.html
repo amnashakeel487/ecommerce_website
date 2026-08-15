@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmed — Verve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="logo-mark"><span></span><span></span><span></span><span></span></span>Verve</a>
+    <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li></ul>
+    <div class="nav-actions"><a href="#" class="icon-btn" data-open-cart aria-label="Cart">⛃<span class="cart-count">0</span></a></div>
+  </div>
+</nav>
+
+<section style="padding:190px 0 120px;">
+  <div class="container success-wrap">
+    <div class="success-icon">✓</div>
+    <span class="eyebrow" style="justify-content:center;">Payment Successful</span>
+    <h1 style="font-size:36px; margin:14px 0;">Thanks — your order is confirmed.</h1>
+    <p style="color:var(--text-muted);">A confirmation email with tracking details is on its way. You can view your order status anytime from your account.</p>
+
+    <div class="order-box" id="order-box"></div>
+
+    <div style="display:flex; gap:14px; justify-content:center;">
+      <a href="shop.html" class="btn btn-primary">Continue Shopping</a>
+      <a href="index.html" class="btn btn-ghost">Back to Home</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="container"><div class="footer-bottom"><span>© 2026 Verve Audio Co. All rights reserved.</span></div></div></footer>
+
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+<script>
+  async function loadOrder(){
+    const params = new URLSearchParams(location.search);
+    const orderId = params.get('order_id') || params.get('session_id');
+    const box = document.getElementById('order-box');
+    
+    if (!orderId){
+      const saved = JSON.parse(sessionStorage.getItem('last_order') || 'null');
+      if (saved){
+        box.innerHTML = `
+          <div class="row"><span>Order Number</span><b>${saved.id}</b></div>
+          <div class="row"><span>Items</span><b>${(saved.items||[]).reduce((a,i)=>a+i.qty,0)}</b></div>
+          <div class="row"><span>Total Paid</span><b>Rs. ${(saved.total||0).toLocaleString()}</b></div>
+          <div class="row"><span>Estimated Delivery</span><b>3–5 business days</b></div>`;
+        return;
+      }
+      box.innerHTML = `<p style="color:var(--text-faint); text-align:center;">No recent order found.</p>`;
+      return;
+    }
+
+    try {
+      const res = await fetch(`/api/orders/${orderId}`);
+      if (res.ok){
+        const order = await res.json();
+        const itemCount = (order.items || []).reduce((a,i) => a + i.qty, 0);
+        box.innerHTML = `
+          <div class="row"><span>Order Number</span><b>${order.id}</b></div>
+          <div class="row"><span>Status</span><b style="text-transform:capitalize; color:var(--accent);">${order.status}</b></div>
+          <div class="row"><span>Items</span><b>${itemCount}</b></div>
+          <div class="row"><span>Total Paid</span><b>Rs. ${order.total.toLocaleString()}</b></div>
+          <div class="row"><span>Estimated Delivery</span><b>3–5 business days</b></div>`;
+      } else {
+        box.innerHTML = `<p style="color:var(--text-faint); text-align:center;">Order not found.</p>`;
+      }
+    } catch(e) {
+      box.innerHTML = `<p style="color:var(--text-faint); text-align:center;">Error loading order details.</p>`;
+    }
+  }
+  loadOrder();
+</script>
+</body>
+</html>

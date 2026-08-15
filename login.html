@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign In — Verve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="logo-mark"><span></span><span></span><span></span><span></span></span>Verve</a>
+    <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li></ul>
+    <div class="nav-actions"><a href="#" class="icon-btn" data-open-cart aria-label="Cart">⛃<span class="cart-count">0</span></a></div>
+  </div>
+</nav>
+
+<section style="padding:170px 0 100px;">
+  <div class="container auth-wrap">
+    <div style="text-align:center; margin-bottom:34px;">
+      <span class="eyebrow" style="justify-content:center;">Welcome Back</span>
+      <h1 style="font-size:32px; margin-top:12px;">Sign in to Verve</h1>
+    </div>
+    <div class="form-card">
+      <form id="login-form">
+        <div class="field"><label>Email</label><input type="email" required placeholder="you@email.com"></div>
+        <div class="field">
+          <label style="display:flex; justify-content:space-between;">Password <a href="#" style="color:var(--accent); text-transform:none; font-size:12px;">Forgot?</a></label>
+          <input type="password" required placeholder="••••••••">
+        </div>
+        <button class="btn btn-primary btn-block" type="submit" style="margin-top:8px;">Sign In</button>
+      </form>
+      <div class="divider">or</div>
+      <button class="btn btn-ghost btn-block">Continue with Google</button>
+    </div>
+    <p class="auth-switch">Don't have an account? <a href="register.html">Create one →</a></p>
+  </div>
+</section>
+
+<footer><div class="container"><div class="footer-bottom"><span>© 2026 Verve Audio Co. All rights reserved.</span></div></div></footer>
+
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+<script>
+  document.getElementById('login-form').addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const form = e.target;
+    const email = form.querySelector('input[type="email"]').value;
+    const password = form.querySelector('input[type="password"]').value;
+
+    try {
+      const res = await fetch('/api/auth/login', {
+        method: 'POST',
+        headers: getApiHeaders(),
+        body: JSON.stringify({ email, password })
+      });
+      const data = await res.json();
+      if (res.ok && data.token) {
+        localStorage.setItem(JWT_KEY, data.token);
+        showToast('Signed in — redirecting…');
+        await Cart.sync();
+        setTimeout(() => location.href = 'index.html', 900);
+      } else {
+        showToast(data.message || 'Login failed.');
+      }
+    } catch(err) {
+      showToast('Network error. Please try again.');
+    }
+  });
+</script>
+</body>
+</html>

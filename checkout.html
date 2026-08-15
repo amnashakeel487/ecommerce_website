@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout — Verve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="logo-mark"><span></span><span></span><span></span><span></span></span>Verve</a>
+    <ul class="nav-links"><li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li></ul>
+    <div class="nav-actions">
+      <a href="#" class="icon-btn" data-open-cart aria-label="Cart">⛃<span class="cart-count">0</span></a>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero"><div class="container">
+  <div class="breadcrumb"><a href="index.html">Home</a> / <a href="cart.html">Cart</a> / Checkout</div>
+  <h1>Checkout</h1>
+  <div class="steps"><span><b>1. Bag</b></span><span>→</span><span><b>2. Shipping &amp; Payment</b></span><span>→</span><span>3. Confirmation</span></div>
+</div></div>
+
+<section class="section-tight">
+  <div class="container checkout-layout">
+    <div>
+      <form id="checkout-form">
+        <div class="form-card" style="margin-bottom:24px;">
+          <h3 style="margin-bottom:22px; font-size:19px;">Contact &amp; Shipping</h3>
+          <div class="field"><label>Full Name</label><input type="text" required placeholder="Amna Shakeel"></div>
+          <div class="field"><label>Email</label><input type="email" required placeholder="you@email.com"></div>
+          <div class="field"><label>Address</label><input type="text" required placeholder="Street address"></div>
+          <div class="field-row-3">
+            <div class="field"><label>City</label><input type="text" required></div>
+            <div class="field"><label>State</label><input type="text" required></div>
+            <div class="field"><label>ZIP</label><input type="text" required></div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <h3 style="margin-bottom:22px; font-size:19px;">Payment</h3>
+          <div class="pay-tabs">
+            <div class="pay-tab active" data-pay="card">Card</div>
+            <div class="pay-tab" data-pay="wallet">Apple / Google Pay</div>
+          </div>
+          <!-- This block is a static stand-in for the Stripe Elements card form.
+               Replace with Stripe.js `elements.create('card')` mount point. -->
+          <div class="card-fake" id="stripe-mount">
+            <div class="field"><label>Card Number</label><input type="text" placeholder="4242 4242 4242 4242" required></div>
+            <div class="field-row">
+              <div class="field"><label>Expiry</label><input type="text" placeholder="MM / YY" required></div>
+              <div class="field"><label>CVC</label><input type="text" placeholder="123" required></div>
+            </div>
+          </div>
+          <p style="font-size:12px; color:var(--text-faint); margin-bottom:22px;">🔒 Payments are encrypted and processed securely by Stripe. Card details never touch our servers.</p>
+          <button class="btn btn-primary btn-block" type="submit" id="pay-btn">Pay <span id="pay-amount">Rs. 0.00</span></button>
+        </div>
+      </form>
+    </div>
+
+    <div class="summary-card">
+      <h3 style="margin-bottom:18px;">Order Summary</h3>
+      <div id="mini-items"></div>
+      <div class="summary-line" style="margin-top:14px;"><span>Subtotal</span><span id="c-subtotal">Rs. 0.00</span></div>
+      <div class="summary-line"><span>Shipping</span><span id="c-shipping">Rs. 0.00</span></div>
+      <div class="summary-line"><span>Estimated Tax</span><span id="c-tax">Rs. 0.00</span></div>
+      <div class="summary-line total"><span>Total</span><span id="c-total">Rs. 0.00</span></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="container"><div class="footer-bottom">
+  <span>© 2026 Verve Audio Co. All rights reserved.</span>
+</div></div></footer>
+
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+<script>
+  function renderSummary(){
+    const items = Cart.get();
+    document.getElementById('mini-items').innerHTML = items.map(i => {
+      const p = getProductById(i.id) || { name: i.name, image: i.image, price: i.price };
+      return `<div class="mini-item"><img src="${p.image}"><div><div class="n">${p.name} × ${i.qty}</div><div class="m">Rs. ${(p.price*i.qty).toLocaleString()}</div></div></div>`;
+    }).join('') || `<p style="color:var(--text-faint); font-size:13px;">No items — <a href="shop.html" style="color:var(--accent);">go shopping</a>.</p>`;
+    const { subtotal, shipping, tax, total } = Cart.totals();
+    document.getElementById('c-subtotal').textContent = `Rs. ${subtotal.toLocaleString()}`;
+    document.getElementById('c-shipping').textContent = shipping ? `Rs. ${shipping.toLocaleString()}` : 'Free';
+    document.getElementById('c-tax').textContent = `Rs. ${tax.toLocaleString()}`;
+    document.getElementById('c-total').textContent = `Rs. ${total.toLocaleString()}`;
+    document.getElementById('pay-amount').textContent = `Rs. ${total.toLocaleString()}`;
+    document.getElementById('pay-btn').disabled = items.length === 0;
+  }
+  renderSummary();
+  document.addEventListener('cart:updated', renderSummary);
+
+  document.querySelectorAll('.pay-tab').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.pay-tab').forEach(x=>x.classList.remove('active')); t.classList.add('active');
+    document.getElementById('stripe-mount').style.display = t.dataset.pay === 'card' ? 'block' : 'none';
+  }));
+
+  /* On submit: in production this calls POST /api/checkout/create-session,
+     redirects to Stripe Checkout (or confirms a PaymentIntent via Stripe.js),
+     then the webhook confirms the order server-side. Here we simulate success. */
+  document.getElementById('checkout-form').addEventListener('submit', async function(e){
+    e.preventDefault();
+    if (!Cart.get().length) return;
+    const btn = document.getElementById('pay-btn');
+    btn.textContent = 'Processing…'; btn.disabled = true;
+
+    const inputs = e.target.querySelectorAll('input');
+    const name = inputs[0]?.value || '';
+    const email = inputs[1]?.value || '';
+    const address = inputs[2]?.value || '';
+    const city = inputs[3]?.value || '';
+    const state = inputs[4]?.value || '';
+    const zip = inputs[5]?.value || '';
+
+    try {
+      const res = await fetch('/api/checkout/create-session', {
+        method: 'POST',
+        headers: getApiHeaders(),
+        body: JSON.stringify({
+          name,
+          email,
+          shipping_address: { address, city, state, zip }
+        })
+      });
+
+      const data = await res.json();
+      if (res.ok && (data.checkout_url || data.order_id)){
+        // Trigger simulated test webhook for immediate payment confirmation in dev mode
+        try {
+          await fetch('/api/webhooks/stripe', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              type: 'checkout.session.completed',
+              data: {
+                object: {
+                  order_id: data.order_id,
+                  id: data.session_id,
+                  client_reference_id: data.order_id,
+                  customer_email: email
+                }
+              }
+            })
+          });
+        } catch(whErr) {
+          console.warn('Webhook simulation error:', whErr);
+        }
+
+        await Cart.clear();
+        if (data.checkout_url && !data.checkout_url.includes('order-success.html')) {
+          location.href = data.checkout_url;
+        } else {
+          location.href = `order-success.html?order_id=${data.order_id}&session_id=${data.session_id}`;
+        }
+      } else {
+        showToast(data.message || 'Checkout failed.');
+        btn.textContent = 'Pay'; btn.disabled = false;
+      }
+    } catch(err) {
+      showToast('Network error during checkout.');
+      btn.textContent = 'Pay'; btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>

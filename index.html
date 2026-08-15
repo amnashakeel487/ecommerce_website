@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verve — Audio, Tuned to You</title>
+<meta name="description" content="Verve makes headphones, earbuds and speakers engineered for warmth, detail and honest sound.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <a href="index.html" class="logo">
+      <span class="logo-mark"><span></span><span></span><span></span><span></span></span>
+      Verve
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="shop.html">Shop</a></li>
+      <li><a href="shop.html?category=Headphones">Headphones</a></li>
+      <li><a href="shop.html?category=Speakers">Speakers</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="icon-btn" aria-label="Account">◎</a>
+      <a href="#" class="icon-btn" data-open-cart aria-label="Cart">
+        ⛃<span class="cart-count">0</span>
+      </a>
+      <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-copy">
+      <span class="eyebrow">New — Halcyon Series</span>
+      <h1>Sound that feels <em>hand-tuned</em>, not factory-set.</h1>
+      <p>Verve builds headphones, earbuds and speakers around one idea: honest sound reproduction, wrapped in materials that age well. Free returns for 60 days.</p>
+      <div class="hero-actions">
+        <a href="shop.html" class="btn btn-primary">Shop the Collection →</a>
+        <a href="product.html?id=p1" class="btn btn-ghost">View Halcyon Over-Ear</a>
+      </div>
+      <div class="hero-stats">
+        <div><b>40h</b><span>Battery Life</span></div>
+        <div><b>12k+</b><span>5-Star Reviews</span></div>
+        <div><b>60d</b><span>Free Returns</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-orb"></div>
+      <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?q=80&w=900&auto=format&fit=crop" alt="Halcyon over-ear headphones">
+      <div class="waveform" data-bars="30"></div>
+    </div>
+  </div>
+</header>
+
+<div class="brand-strip">
+  <div class="marquee">
+    <span>Studio Grade</span><span>Adaptive ANC</span><span>Hand-Assembled</span><span>60-Day Returns</span><span>Free Shipping Rs. 40,000+</span>
+    <span>Studio Grade</span><span>Adaptive ANC</span><span>Hand-Assembled</span><span>60-Day Returns</span><span>Free Shipping Rs. 40,000+</span>
+  </div>
+</div>
+
+<section id="categories">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Shop by Category</span>
+        <h2 class="section-title">Three shapes.<br>One philosophy.</h2>
+      </div>
+      <p class="section-sub">Every category shares the same driver design and QC line — pick the form factor that fits your day.</p>
+    </div>
+    <div class="categories reveal">
+      <a class="cat-card" href="shop.html?category=Headphones">
+        <img src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?q=80&w=700&auto=format&fit=crop" alt="Headphones">
+        <span class="cat-label">Headphones</span>
+      </a>
+      <a class="cat-card" href="shop.html?category=Earbuds">
+        <img src="https://images.unsplash.com/photo-1590658268037-6bf12165a8df?q=80&w=700&auto=format&fit=crop" alt="Earbuds">
+        <span class="cat-label">Earbuds</span>
+      </a>
+      <a class="cat-card" href="shop.html?category=Speakers">
+        <img src="https://images.unsplash.com/photo-1545454675-3531b543be5d?q=80&w=700&auto=format&fit=crop" alt="Speakers">
+        <span class="cat-label">Speakers</span>
+      </a>
+      <a class="cat-card" href="shop.html">
+        <img src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?q=80&w=700&auto=format&fit=crop" alt="Accessories">
+        <span class="cat-label">Accessories</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">Trending Now</span>
+        <h2 class="section-title">Community favorites</h2>
+      </div>
+      <a href="shop.html" class="btn btn-ghost btn-sm">View All Products</a>
+    </div>
+    <div class="product-grid reveal" id="featured-grid"></div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="feature-strip reveal">
+      <div class="feature-item"><span class="ic">◆</span><h5>Free Shipping</h5><p>On every order over Rs. 40,000, delivered in 3–5 days.</p></div>
+      <div class="feature-item"><span class="ic">↺</span><h5>60-Day Returns</h5><p>Not the right fit? Send it back, no questions asked.</p></div>
+      <div class="feature-item"><span class="ic">✦</span><h5>2-Year Warranty</h5><p>Every driver and battery is covered, full stop.</p></div>
+      <div class="feature-item"><span class="ic">🔒</span><h5>Secure Checkout</h5><p>Payments processed and encrypted via Stripe.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <span class="eyebrow">What People Say</span>
+        <h2 class="section-title">Trusted by listeners<br>who notice the details</h2>
+      </div>
+    </div>
+    <div class="testimonial-row reveal">
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p>"The Halcyon set is the first pair I've owned where the bass doesn't drown out everything else. Genuinely surprised."</p>
+        <div class="testi-who">
+          <img src="https://i.pravatar.cc/80?img=32" alt="">
+          <div><b>Sara M.</b><span>Verified Buyer</span></div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★★</div>
+        <p>"Ordered the Monolith speaker for my studio. Build quality feels like it costs twice as much."</p>
+        <div class="testi-who">
+          <img src="https://i.pravatar.cc/80?img=15" alt="">
+          <div><b>Daniyal R.</b><span>Verified Buyer</span></div>
+        </div>
+      </div>
+      <div class="testi">
+        <div class="stars">★★★★☆</div>
+        <p>"Driftwood earbuds fit better than anything I've tried, and the case doubles battery life easily."</p>
+        <div class="testi-who">
+          <img src="https://i.pravatar.cc/80?img=48" alt="">
+          <div><b>Amna K.</b><span>Verified Buyer</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section-tight">
+  <div class="container">
+    <div class="newsletter reveal">
+      <div>
+        <h3>Get early access to new drops.</h3>
+        <p>One email a month. No spam, unsubscribe anytime.</p>
+      </div>
+      <form class="news-form" onsubmit="event.preventDefault(); showToast('Subscribed — welcome to Verve.');">
+        <input type="email" placeholder="you@email.com" required>
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="index.html" class="logo"><span class="logo-mark"><span></span><span></span><span></span><span></span></span>Verve</a>
+        <p style="padding-top:16px; max-width:260px;">Audio gear engineered for warmth, detail and honest sound — hand-assembled in small batches.</p>
+      </div>
+      <div class="footer-col"><h5>Shop</h5>
+        <a href="shop.html?category=Headphones">Headphones</a>
+        <a href="shop.html?category=Earbuds">Earbuds</a>
+        <a href="shop.html?category=Speakers">Speakers</a>
+      </div>
+      <div class="footer-col"><h5>Support</h5>
+        <a href="cart.html">Cart</a>
+        <a href="checkout.html">Checkout</a>
+        <a href="login.html">Account</a>
+      </div>
+      <div class="footer-col"><h5>Company</h5>
+        <a href="#about">About</a>
+        <a href="#">Contact</a>
+        <a href="#">Privacy Policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Verve Audio Co. All rights reserved.</span>
+      <div class="socials"><a href="#">IG</a><a href="#">X</a><a href="#">YT</a></div>
+    </div>
+  </div>
+</footer>
+
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+<script>
+  function renderFeatured(){
+    document.getElementById('featured-grid').innerHTML = getFeatured(4).map(p => `
+      <div class="card">
+        <div class="card-media">
+          ${p.tag ? `<span class="card-tag">${p.tag}</span>` : ''}
+          <a href="product.html?id=${p.id}"><img src="${p.image}" alt="${p.name}"></a>
+          <div class="card-quick">
+            <button title="Quick add" data-add-cart data-id="${p.id}">+</button>
+          </div>
+        </div>
+        <div class="card-body">
+          <span class="card-cat">${p.category}</span>
+          <a href="product.html?id=${p.id}"><h3 class="card-title">${p.name}</h3></a>
+          <div class="card-rating"><span class="stars">${stars(p.rating)}</span> (${p.reviews})</div>
+          <div class="card-foot">
+            <span>${p.oldPrice ? `<span class="price-old">Rs. ${p.oldPrice.toLocaleString()}</span>`:''}<span class="price">Rs. ${p.price.toLocaleString()}</span></span>
+            <button class="add-btn" data-add-cart data-id="${p.id}" title="Add to cart">+</button>
+          </div>
+        </div>
+      </div>`).join('');
+    renderCartUI();
+  }
+  renderFeatured();
+  document.addEventListener('products:loaded', renderFeatured);
+</script>
+</body>
+</html>

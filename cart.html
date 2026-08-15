@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart — Verve</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,600;0,700;1,500&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<nav class="nav">
+  <div class="container">
+    <a href="index.html" class="logo"><span class="logo-mark"><span></span><span></span><span></span><span></span></span>Verve</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li><li><a href="shop.html">Shop</a></li>
+      <li><a href="shop.html?category=Headphones">Headphones</a></li><li><a href="shop.html?category=Speakers">Speakers</a></li>
+    </ul>
+    <div class="nav-actions">
+      <a href="login.html" class="icon-btn" aria-label="Account">◎</a>
+      <a href="#" class="icon-btn" data-open-cart aria-label="Cart">⛃<span class="cart-count">0</span></a>
+      <button class="menu-toggle" aria-label="Menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<div class="page-hero"><div class="container">
+  <div class="breadcrumb"><a href="index.html">Home</a> / Cart</div>
+  <h1>Your Cart</h1>
+</div></div>
+
+<section class="section-tight">
+  <div class="container checkout-layout">
+    <div>
+      <div id="cart-list" style="display:flex; flex-direction:column; gap:18px;"></div>
+      <a href="shop.html" class="btn btn-ghost" style="margin-top:24px;">← Continue Shopping</a>
+    </div>
+    <div class="summary-card">
+      <h3 style="margin-bottom:20px;">Order Summary</h3>
+      <div class="summary-line"><span>Subtotal</span><span id="s-subtotal">Rs. 0.00</span></div>
+      <div class="summary-line"><span>Shipping</span><span id="s-shipping">Rs. 0.00</span></div>
+      <div class="summary-line"><span>Estimated Tax</span><span id="s-tax">Rs. 0.00</span></div>
+      <div class="summary-line total"><span>Total</span><span id="s-total">Rs. 0.00</span></div>
+      <a href="checkout.html" class="btn btn-primary btn-block" style="margin-top:20px;">Proceed to Checkout →</a>
+    </div>
+  </div>
+</section>
+
+<footer><div class="container"><div class="footer-bottom">
+  <span>© 2026 Verve Audio Co. All rights reserved.</span>
+  <div class="socials"><a href="#">IG</a><a href="#">X</a><a href="#">YT</a></div>
+</div></div></footer>
+
+<script src="js/products.js"></script>
+<script src="js/main.js"></script>
+<script>
+  function renderCartPage(){
+    const items = Cart.get();
+    const list = document.getElementById('cart-list');
+    if (!items.length){
+      list.innerHTML = `<div class="form-card" style="text-align:center; color:var(--text-faint);">Your cart is empty. <a href="shop.html" style="color:var(--accent);">Start shopping →</a></div>`;
+    } else {
+      list.innerHTML = items.map(i => {
+        const p = getProductById(i.id) || { name: i.name, image: i.image, price: i.price };
+        return `<div class="form-card" style="display:grid; grid-template-columns:90px 1fr auto; gap:20px; align-items:center; padding:22px;">
+          <img src="${p.image}" alt="${p.name}" style="width:90px; height:90px; object-fit:cover; border-radius:10px;">
+          <div>
+            <div class="card-title" style="font-size:16px;">${p.name}</div>
+            <div style="font-size:12px; color:var(--text-faint); font-family:var(--font-mono); margin:4px 0 10px;">${i.color ? 'Color: '+i.color+' · ' : ''}Rs. ${p.price.toLocaleString()} each</div>
+            <div class="qty-box" style="width:fit-content;">
+              <button data-qd data-id="${i.id}" data-color="${i.color}">−</button><span>${i.qty}</span><button data-qu data-id="${i.id}" data-color="${i.color}">+</button>
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div class="price" style="font-size:18px;">Rs. ${(p.price*i.qty).toLocaleString()}</div>
+            <div class="remove" data-rm data-id="${i.id}" data-color="${i.color}" style="cursor:pointer; margin-top:10px;">Remove</div>
+          </div>
+        </div>`;
+      }).join('');
+    }
+    const { subtotal, shipping, tax, total } = Cart.totals();
+    document.getElementById('s-subtotal').textContent = `Rs. ${subtotal.toLocaleString()}`;
+    document.getElementById('s-shipping').textContent = shipping ? `Rs. ${shipping.toLocaleString()}` : 'Free';
+    document.getElementById('s-tax').textContent = `Rs. ${tax.toLocaleString()}`;
+    document.getElementById('s-total').textContent = `Rs. ${total.toLocaleString()}`;
+
+    list.querySelectorAll('[data-qu]').forEach(b => b.addEventListener('click', () => { const it = Cart.get().find(i=>i.id===b.dataset.id&&i.color===b.dataset.color); Cart.updateQty(b.dataset.id,b.dataset.color,(it?.qty||1)+1); renderCartPage(); }));
+    list.querySelectorAll('[data-qd]').forEach(b => b.addEventListener('click', () => { const it = Cart.get().find(i=>i.id===b.dataset.id&&i.color===b.dataset.color); Cart.updateQty(b.dataset.id,b.dataset.color,(it?.qty||1)-1); renderCartPage(); }));
+    list.querySelectorAll('[data-rm]').forEach(b => b.addEventListener('click', () => { Cart.remove(b.dataset.id,b.dataset.color); renderCartPage(); }));
+  }
+  document.addEventListener('cart:updated', renderCartPage);
+  renderCartPage();
+</script>
+</body>
+</html>
